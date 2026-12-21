@@ -1,17 +1,15 @@
 import requests
 
-NTFY = "https://ntfy.sh/Vidamia1"
+NTFY_URL = "https://ntfy.sh/Vidamia1"
 
-msg = "اختبار ntfy بوحدو - Albacete"
-resp = requests.post(
-    NTFY,
-    data=msg.encode("utf-8"),
-    headers={
-        "Title": "Vidamia1 Test",
-        "Priority": "5",
-        "Tags": "white_check_mark",
-    },
-    timeout=15,
-)
+payload = "اختبار Vidamia1 - Albacete".encode("utf-8")
+headers = {
+    "Title": "Vidamia1 Test",
+    "Priority": "5",
+    "Tags": "white_check_mark",
+}
+
+resp = requests.post(NTFY_URL, data=payload, headers=headers, timeout=15)
 print("NTFY status:", resp.status_code)
 print("NTFY response:", resp.text)
+resp.raise_for_status()
