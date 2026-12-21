@@ -1,6 +1,6 @@
 import requests, hashlib, os
 URL = "https://icp.administracionelectronica.gob.es/icpplus/citar"
-NTFY = "https://ntfy.sh/vidamia1"
+NTFY = "https://ntfy.sh/Vidamia1"
 try:
     r = requests.get(URL, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
     h = hashlib.md5(r.text.encode()).hexdigest()
